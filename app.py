@@ -6,7 +6,8 @@ from flask_jwt_extended import JWTManager
 from flask_migrate import Migrate
 
 from db import db
-import models
+#import os
+#from dotenv import load_dotenv
 from blocklist import BLOCKLIST
 
 from resources.item import blp as ItemBlueprint
@@ -17,6 +18,7 @@ from resources.user import blp as UserBlueprint
 
 def create_app(db_url=None):
     app= Flask(__name__)
+##    load_dotenv()
 
     app.config["PROPAGATE_EXCEPTIONS"] = True
     app.config["API_TITLE"] = "Stores REST API"
@@ -47,7 +49,7 @@ def create_app(db_url=None):
 
     @jwt.additional_claims_loader
     def add_claims_to_jwt(identity):
-        if identity == 1:
+        if identity == "1":
             return {"is_admin": True}
         return {"is_admin": False}
 

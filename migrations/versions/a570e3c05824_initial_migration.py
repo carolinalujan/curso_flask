@@ -1,8 +1,8 @@
-"""empty message
+"""Initial migration
 
-Revision ID: 8b36affa2143
-Revises: 504ae1e19ea5
-Create Date: 2026-11-20 12:24:38.616497
+Revision ID: a570e3c05824
+Revises: 
+Create Date: 2026-12-04 11:24:29.462535
 
 """
 from alembic import op
@@ -10,8 +10,8 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = '8b36affa2143'
-down_revision = '504ae1e19ea5'
+revision = 'a570e3c05824'
+down_revision = None
 branch_labels = None
 depends_on = None
 
@@ -27,7 +27,7 @@ def upgrade():
     op.create_table('users',
     sa.Column('id', sa.Integer(), nullable=False),
     sa.Column('username', sa.String(length=80), nullable=False),
-    sa.Column('password', sa.String(), nullable=False),
+    sa.Column('password', sa.String(length=256), nullable=False),
     sa.PrimaryKeyConstraint('id'),
     sa.UniqueConstraint('username')
     )
