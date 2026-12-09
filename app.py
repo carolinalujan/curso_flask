@@ -6,8 +6,8 @@ from flask_jwt_extended import JWTManager
 from flask_migrate import Migrate
 
 from db import db
-#import os
-#from dotenv import load_dotenv
+import os
+from dotenv import load_dotenv
 from blocklist import BLOCKLIST
 
 from resources.item import blp as ItemBlueprint
@@ -18,7 +18,7 @@ from resources.user import blp as UserBlueprint
 
 def create_app(db_url=None):
     app= Flask(__name__)
-##    load_dotenv()
+    load_dotenv()
 
     app.config["PROPAGATE_EXCEPTIONS"] = True
     app.config["API_TITLE"] = "Stores REST API"
@@ -27,7 +27,7 @@ def create_app(db_url=None):
     app.config["OPENAPI_URL_PREFIX"] = "/"
     app.config["OPENAPI_SWAGGER_UI_PATH"] = "/swagger-ui"
     app.config["OPENAPI_SWAGGER_UI_URL"] = "https://cdn.jsdelivr.net/npm/swagger-ui-dist/"
-    app.config["SQLALCHEMY_DATABASE_URI"] = db_url or "sqlite:///data.db" #it looks dfferent check section 77 os import also
+    app.config["SQLALCHEMY_DATABASE_URI"] = db_url or os.getenv("DATABASE_URL", "sqlite:///data.db") #it looks dfferent check section 77 os import also
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
     db.init_app(app)
